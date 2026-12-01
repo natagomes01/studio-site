@@ -110,6 +110,8 @@
   .note h3 { font-size: 17px; margin: 0; }
   .note p { margin: 0; font-size: 15px; }
   .note p + p { margin-top: 10px; }
+.block-gap { margin-top: 40px; }
+.block-gap > h3 { margin: 0 0 16px; }
   @media (max-width: 640px) { .note { grid-template-columns: 1fr; } }
 
   ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; border-top: 2px solid var(--c-charcoal); }
@@ -142,6 +144,7 @@
       <a href="#comparativo">Comparativo</a>
       <a href="#simulacao">Simulação</a>
       <a href="#fiscal">Base fiscal</a>
+      <a href="#remessa">Documentos</a>
       <a href="#auditoria">Auditoria</a>
     </div>
   </div>
@@ -155,9 +158,9 @@
     <span class="rule--accent"></span>
     <dl class="meta-grid">
       <div><dt>Revisado em</dt><dd>01/12/2026</dd></div>
-      <div><dt>Empresa</dt><dd>Sociedade limitada, conta Wise Business em validação</dd></div>
+      <div><dt>Empresa</dt><dd>Sociedade limitada com sócios, conta Wise Business em validação</dd></div>
       <div><dt>Câmbio de referência</dt><dd class="num">R$ 5,57 por US$ 1</dd></div>
-      <div><dt>Afirmações conferidas</dt><dd class="num">35: 15 confirmadas, 9 corrigidas, 8 parciais, 3 sem fonte</dd></div>
+      <div><dt>Afirmações conferidas</dt><dd class="num">35: 15 confirmadas, 8 corrigidas, 9 parciais, 3 sem fonte</dd></div>
     </dl>
   </div>
 </header>
@@ -167,7 +170,7 @@
     <div class="kpis">
       <div class="kpi accent"><div class="lbl">Custo real da Wise hoje</div><div class="val num">0,8–0,9%</div><div class="sub">O resumo dizia ~0,4%. A diferença é o IOF de 0,38% que a Wise aplica na conversão.</div></div>
       <div class="kpi"><div class="lbl">Husky sem cupom</div><div class="val num">1,2%</div><div class="sub">O site promete "no máximo 1%". A calculadora mostra 1,2% como padrão.</div></div>
-      <div class="kpi"><div class="lbl">Remessa Online PJ</div><div class="val num">0,6–0,99%</div><div class="sub">Por faixa de valor. O resumo dizia 1% a 1,3%.</div></div>
+      <div class="kpi"><div class="lbl">Remessa Online PJ</div><div class="val num">1,3%</div><div class="sub">Custo mínimo nas páginas atuais. Aceita LTDA com vários sócios.</div></div>
       <div class="kpi"><div class="lbl">PayPal com conversão</div><div class="val num">~10%</div><div class="sub">O resumo dizia 4% a 7%. Stripe fica perto de 6%.</div></div>
     </div>
   </div>
@@ -184,7 +187,7 @@
       <li><div><h3>A Wise aceita LTDA, com regra de dono único</h3><p>O artigo da Wise para empresas brasileiras aceita "Sociedade Limitada Unipessoal ou Sociedade Empresária Limitada" (natureza 206-2) e exige que a empresa tenha <b>um único dono com 100% das cotas</b>. Com mais de um sócio, a verificação pode travar nessa regra. O artigo genérico da central de ajuda, ainda com a lista antiga (EI, SLU, sociedade de advocacia), foi a origem do erro no resumo.</p></div></li>
       <li><div><h3>A Wise cobra 0,38% de IOF ao converter para reais</h3><p>O site da conta empresarial anuncia "apenas 0,38% de IOF", e a API de preços soma esse imposto à tarifa. A lei zera o IOF da receita de exportação de serviços (Decreto 6.306/2007, art. 15-B, I). Medido na API: 0,87% em US$ 10 mil (0,49% de tarifa Wise mais 0,38% de IOF) e 0,78% em US$ 200 mil.</p></div></li>
       <li><div><h3>Husky custa 1,2% sem cupom</h3><p>O 1% aparece com cupom de indicação. O câmbio é fechado pelo Ouribank, e a Husky atua como correspondente cambial. Nenhuma fonte oficial confirma ACH; o recebimento é por wire e SWIFT.</p></div></li>
-      <li><div><h3>Remessa Online PJ ficou mais barata do que parecia</h3><p>A tabela de recebimento PJ vai de 0,99% (até R$ 50 mil) a 0,60% (acima de R$ 200 mil). A integração com o Nubank PJ saiu: valia só para empresa de um dono, e o blog do Nubank, atualizado em 19/08/2026, diz que o banco não envia nem recebe do exterior.</p></div></li>
+      <li><div><h3>Remessa Online PJ aceita LTDA com vários sócios</h3><p>A central de ajuda tem lista de documentos própria para "LTDA com Múltiplos Sócios". O custo de recebimento nas páginas atuais é "a partir de 1,3%"; a tabela de 0,99% a 0,60%, de 02/2025, saiu do ar. A integração com o Nubank PJ saiu: valia só para empresa de um dono, e o blog do Nubank, atualizado em 19/08/2026, diz que o banco não envia nem recebe do exterior.</p></div></li>
       <li><div><h3>ARQ caiu na ordem</h3><p>O 0,5% "de entrada" do resumo é a tarifa de converter reais em USDc, que não se aplica a quem recebe do exterior. A conversão para reais vem embutida na cotação, sem taxa publicada. A corretora cripto da ARQ ainda aguarda autorização do Banco Central, e o fluxo não gera contrato de câmbio com natureza de exportação.</p></div></li>
       <li><div><h3>Cartão custa mais caro</h3><p>PayPal Brasil soma 4,79% + 1,61% internacional + US$ 0,30 + 3,5% de conversão, perto de 10%. Stripe Brasil soma 3,99% + R$ 0,39 + 2% internacional, perto de 6%.</p></div></li>
       <li><div><h3>Duas contas do resumo não fechavam</h3><p>"Passa de US$ 8 mil por ano" entre Stripe e as fintechs: com os números do próprio resumo dava de US$ 7.200 a US$ 15.840. "Algumas centenas de dólares" entre as fintechs chegava a US$ 1.440.</p></div></li>
@@ -212,7 +215,7 @@
       <div class="card">
         <span class="step">Em paralelo</span>
         <h3>Segunda conta: Remessa Online PJ ou Husky</h3>
-        <p>As duas fecham câmbio no CNPJ por instituição autorizada. A Remessa sai mais barata em valor alto (0,75% a 0,60%). A Husky tem tarifa simples e produto feito para exportação de serviços.</p>
+        <p>As duas fecham câmbio no CNPJ por instituição autorizada. A Remessa aceita LTDA com vários sócios, confirmado na central de ajuda, e custa a partir de 1,3%. A Husky custa de 1% a 1,2%, mas não publica se aceita mais de um sócio.</p>
       </div>
       <div class="card">
         <span class="step">Fora por enquanto</span>
@@ -222,7 +225,7 @@
     </div>
     <div class="callout">
       <span class="highlight-phrase">O maior ganho está no canal.</span>
-      <p>Tirar o cliente do cartão (Stripe, PayPal) e levá-lo para ACH ou wire derruba o custo de 6% a 10% para menos de 1%. Em US$ 20 mil por mês, isso vale mais de <b>US$ 12 mil por ano</b>. A diferença entre as três melhores fintechs fica entre US$ 600 e US$ 1.740.</p>
+      <p>Tirar o cliente do cartão (Stripe, PayPal) e levá-lo para ACH ou wire derruba o custo de 6% a 10% para menos de 1%. Em US$ 20 mil por mês, isso vale mais de <b>US$ 11 mil por ano</b>. Entre a Wise com IOF zerado e a Remessa, a fintech mais cara das candidatas, a diferença chega a US$ 1.980.</p>
     </div>
   </div>
 </section>
@@ -240,8 +243,8 @@
         <thead><tr><th scope="col">Plataforma</th><th scope="col">Aceita a LTDA</th><th scope="col">Como o cliente paga</th><th scope="col">Receber</th><th scope="col">Converter em BRL</th><th scope="col">Custo total</th><th scope="col">Veredito</th></tr></thead>
         <tbody>
           <tr class="top"><th scope="row">Wise Business</th><td>Sim, com regra de dono único (100%)</td><td>ACH ou wire em dados nos EUA</td><td>ACH grátis; wire e SWIFT US$ 6,11</td><td>Tarifa Wise 0,49% a 0,40% + IOF 0,38%</td><td>0,78% a 0,87% medido; ~0,45% se o IOF for zerado</td><td>Melhor custo se a Wise classificar como exportação</td></tr>
-          <tr class="top"><th scope="row">Remessa Online PJ</th><td>Sim</td><td>Dados internacionais em nome da empresa</td><td>Incluído, mais "tarifa externa" sem valor publicado</td><td>0,99% a 0,60% por faixa (tabela de 02/2025)</td><td>0,6% a 1%</td><td>Melhor em valor alto</td></tr>
           <tr class="top"><th scope="row">Husky (Nomad)</th><td>PJ sim; vários sócios não confirmado</td><td>Wire e SWIFT; ACH não confirmado</td><td>Incluído</td><td>1,2% padrão; 1% com cupom; US$ 10 até US$ 1.000</td><td>1% a 1,2%</td><td>Tarifa simples; câmbio pelo Ouribank</td></tr>
+          <tr class="top"><th scope="row">Remessa Online PJ</th><td>Sim, inclusive com vários sócios</td><td>Dados internacionais em nome da empresa; ACH pela conta Citibank, só PJ</td><td>Incluído, mais "tarifa externa" sem valor publicado</td><td>A partir de 1,3%</td><td>A partir de 1,3%</td><td>Aceita a LTDA com sócios; documento a cada recebimento</td></tr>
           <tr><th scope="row">Inter Global Business</th><td>Sim</td><td>ACH e wire (routing e account)</td><td>Sem tarifa publicada</td><td>Spread não publicado</td><td>Não verificável</td><td>Simular antes</td></tr>
           <tr class="out"><th scope="row">ARQ Business</th><td>Sim</td><td>ACH e wire doméstico; sem SWIFT</td><td>Grátis 12 meses; depois US$ 3 (ACH) e US$ 10 (wire)</td><td>Spread embutido, não publicado</td><td>Não verificável</td><td>Sem contrato de câmbio de exportação</td></tr>
           <tr class="out"><th scope="row">C6 Global Empresas</th><td>Sim</td><td>Wire</td><td>US$ 10 por wire</td><td>Spread de 2% (4% fora do horário)</td><td>~2,2%</td><td>Caro</td></tr>
@@ -269,9 +272,9 @@
         <thead><tr><th scope="col">Plataforma</th><th scope="col" class="r">US$ 5.000/mês</th><th scope="col" class="r">US$ 20.000/mês</th><th scope="col" class="r">12 meses a US$ 20.000</th></tr></thead>
         <tbody>
           <tr class="top"><th scope="row">Wise, IOF zerado</th><td class="r">~US$ 25</td><td class="r">~US$ 95</td><td class="r">~US$ 1.140</td></tr>
-          <tr class="top"><th scope="row">Remessa Online PJ</th><td class="r">~US$ 50</td><td class="r">~US$ 150</td><td class="r">~US$ 1.800</td></tr>
           <tr><th scope="row">Wise, como cobra hoje</th><td class="r">~US$ 44</td><td class="r">~US$ 172</td><td class="r">~US$ 2.064</td></tr>
           <tr><th scope="row">Husky</th><td class="r">US$ 50 a 60</td><td class="r">US$ 200 a 240</td><td class="r">US$ 2.400 a 2.880</td></tr>
+          <tr class="top"><th scope="row">Remessa Online PJ</th><td class="r">~US$ 65</td><td class="r">~US$ 260</td><td class="r">~US$ 3.120</td></tr>
           <tr class="out"><th scope="row">C6 Global Empresas</th><td class="r">~US$ 110</td><td class="r">~US$ 410</td><td class="r">~US$ 4.920</td></tr>
           <tr class="out"><th scope="row">Payoneer</th><td class="r">US$ 100 a 250</td><td class="r">US$ 400 a 1.000</td><td class="r">US$ 4.800 a 12.000</td></tr>
           <tr class="out"><th scope="row">Stripe</th><td class="r">~US$ 300</td><td class="r">~US$ 1.200</td><td class="r">~US$ 14.400</td></tr>
@@ -279,7 +282,7 @@
         </tbody>
       </table>
     </div>
-    <p class="t-note">Remessa: 0,99% em US$ 5 mil (faixa até R$ 50 mil) e 0,75% em US$ 20 mil (faixa de R$ 100 mil a R$ 200 mil). Wise: tarifa medida na API em 01/12/2026. ARQ e Inter ficam fora porque não publicam o spread.</p>
+    <p class="t-note">Remessa: 1,3%, o mínimo publicado nas páginas atuais; a "tarifa externa" fica de fora porque não tem valor publicado. Wise: tarifa medida na API em 01/12/2026. ARQ e Inter ficam fora porque não publicam o spread.</p>
   </div>
 </section>
 
@@ -311,7 +314,7 @@
     </div>
     <div class="notes">
       <div class="note"><h3>Wise Business</h3><div><p>Entidade no Brasil: TransferWise Brasil Corretora de Câmbio Ltda. (CNPJ 36.588.217/0001-01), autorizada pelo Banco Central. Abertura de R$ 250, paga só por Pix. Sem mensalidade. A análise de cada envio de documentos leva de 1 a 4 dias úteis; o prazo de "até 10 dias úteis" do resumo não aparece em fonte oficial.</p><p>A conta PJ brasileira não recebe BRL e não faz pagamento em lote. Conversão de até R$ 250 mil por vez. Manter saldo é grátis, e o IOF só incide na conversão. A Wise não publica nada sobre natureza de exportação ou contrato de câmbio no recebimento.</p></div></div>
-      <div class="note"><h3>Remessa Online PJ</h3><div><p>Dados internacionais em nome da empresa, resgate em BRL com câmbio comercial. Tabela publicada em 25/02/2025: até R$ 50 mil, 0,99% (0,90% no resgate automático); R$ 50 mil a R$ 100 mil, 0,90%; R$ 100 mil a R$ 200 mil, 0,75%; acima, 0,60%. Gerador gratuito de invoice. Confirmar a tabela atual.</p></div></div>
+      <div class="note"><h3>Remessa Online PJ</h3><div><p>Câmbio pelo Banco Topázio, com dados internacionais em nome da empresa e resgate em BRL para conta PJ do mesmo CNPJ. Aceita ACH pela conta Citibank nos EUA, só para PJ. Custo "a partir de 1,3%" nas páginas atuais; a tabela por faixa de 25/02/2025 (0,99% a 0,60%) não aparece mais.</p><p>A empresa declara a natureza no resgate, e o extrato em CSV traz natureza, spread, IOF e VET. Não emite contrato de câmbio. Gerador gratuito de invoice na área de cliente.</p></div></div>
       <div class="note"><h3>Husky (Nomad)</h3><div><p>Nomad International Payments Ltda. (CNPJ 35.486.142/0001-95), prestadora de eFX; o câmbio é fechado pelo Ouribank. Dados em USD, EUR e GBP. A calculadora mostra IOF de 0,38% para alguns serviços, e o FAQ diz zero na exportação: conferir a natureza na primeira operação.</p><p>Desde 01/10/2026, a Resolução BCB 561 restringe o eFX a instituições autorizadas, com prazo até 31/05/2027 para pedir autorização.</p></div></div>
       <div class="note"><h3>Inter Global Business</h3><div><p>Conta em dólar da PJ com routing e account number nos EUA, então aceita ACH. Abertura e manutenção sem custo. O spread de conversão não é publicado.</p></div></div>
       <div class="note"><h3>ARQ Business</h3><div><p>Saldo em USDc e EURc. ACH e wire doméstico grátis por 12 meses, depois US$ 3 e US$ 10. Sem SWIFT internacional. Entidades: ARQ PSAV (CNPJ 61.469.681/0001-26), em transição da Resolução BCB 520; Atlas Brasil ARQ Instituição de Pagamento, para o Pix; Oslo Capital DTVM. O fluxo vende USDc por reais e paga por Pix, sem contrato de câmbio de exportação.</p></div></div>
@@ -324,10 +327,64 @@
   </div>
 </section>
 
+<section id="remessa">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">07 · Remessa Online</span>
+      <h2>Como provar a exportação na Remessa</h2>
+      <p class="lead">Os documentos entram em dois momentos: uma vez no cadastro da empresa e de novo a cada recebimento, depois que o dinheiro chega. Conferido na central de ajuda em 01/12/2026.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>A cada recebimento</h3>
+        <ol class="steps">
+          <li>A Remessa confirma o pagamento por e-mail, em média 2 dias úteis depois do envio do cliente.</li>
+          <li>No painel, em "Recebimentos", você abre o recebimento que caiu e envia os documentos que provam o motivo.</li>
+          <li>A Remessa analisa e responde por e-mail.</li>
+          <li>No resgate, você declara a natureza da operação. O dinheiro vai para uma conta PJ do mesmo CNPJ, em até 1 dia útil.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>No cadastro, uma vez só</h3>
+        <ul class="alerts">
+          <li><b>Contrato social.</b> Última alteração contratual consolidada e registrada.</li>
+          <li><b>Contábil.</b> Balanço Patrimonial e DRE assinados pelo representante e pelo contador. No Simples, DEFIS com recibo e extrato do PGDAS.</li>
+          <li><b>Junta Comercial.</b> Certidão Simplificada emitida nos últimos 6 meses.</li>
+          <li><b>Representantes.</b> RG ou CNH, frente e verso, e comprovante de residência de até 90 dias, de todos eles.</li>
+          <li><b>Kit Cadastral PJ.</b> Ficha cadastral preenchida, marcada como essencial na central de ajuda.</li>
+        </ul>
+        <p class="t-note">Empresa com menos de 6 meses dispensa documento contábil. Entre 6 e 12 meses, vale a declaração de faturamento dos últimos 6 meses, assinada pelo representante e pelo contador.</p>
+      </div>
+    </div>
+    <div class="block-gap">
+      <h3>O que enviar em cada recebimento de serviço</h3>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Documentos por recebimento na Remessa Online">
+        <table class="data">
+          <thead><tr><th scope="col">Caso</th><th scope="col">Documentos</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Até US$ 10.000</th><td>Invoice</td></tr>
+            <tr class="top"><th scope="row">Acima de US$ 10.000 ou recebimento recorrente</th><td>Invoice e contrato de prestação de serviços</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="notes block-gap">
+      <div class="note"><h3>Invoice</h3><div><p>Dados da Albatroz como favorecida, com os dados bancários, descrição do serviço e valor. A área de cliente tem gerador próprio.</p></div></div>
+      <div class="note"><h3>Contrato</h3><div><p>Razão social, CNPJ e endereço das duas partes, descrição detalhada do serviço, data e assinatura dos dois lados. O nome da empresa brasileira tem de ser a razão social do cartão CNPJ, e o cliente americano entra pela razão social dele.</p></div></div>
+      <div class="note"><h3>Natureza e IOF</h3><div><p>O único rótulo que aparece na ajuda é "Prestação de Serviço". Um artigo dá IOF de 0,38% no recebimento e outro diz que depende da natureza. Confirmar por escrito com o suporte antes da primeira operação.</p></div></div>
+      <div class="note"><h3>Artigo com rótulo trocado</h3><div><p>No artigo de documentos PJ, as regras de serviço aparecem sob "Recebimento de salário" e dizem "sem documentos até US$ 10 mil". Vale a regra mais exigente, a da tabela acima.</p></div></div>
+    </div>
+    <div class="callout">
+      <span class="highlight-phrase">Cliente mensal é recorrente.</span>
+      <p>Conte com o contrato desde a primeira operação. Um contrato-modelo em inglês por cliente e uma invoice por mês, com o número da NFS-e de exportação, servem à Remessa e ao contador.</p>
+    </div>
+  </div>
+</section>
+
 <section id="auditoria">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">07 · Auditoria</span>
+      <span class="eyebrow">08 · Auditoria</span>
       <h2>Afirmação por afirmação</h2>
       <p class="lead">O que o resumo original dizia, o veredito e o valor conferido.</p>
     </div>
@@ -359,7 +416,7 @@
           <tr><th scope="row">ARQ regulada por meio da Atlas Brasil</th><td><span class="badge part">Parcial</span></td><td>A Atlas cuida do Pix; a parte cripto é da ARQ PSAV, ainda sem autorização</td></tr>
           <tr><th scope="row">ARQ: rendimento sobre saldo em USDc</th><td><span class="badge part">Parcial</span></td><td>Confirmado para pessoa física; não achado para a conta Business</td></tr>
           <tr><th scope="row">Resoluções BCB 519, 520 e 521 tratam pagamento com ativo virtual como câmbio, desde 2026</th><td><span class="badge ok">Confirmado</span></td><td>De 10/11/2025, em vigor desde 02/02/2026; a 521 faz esse enquadramento</td></tr>
-          <tr><th scope="row">Remessa Online PJ: ~1% a 1,3%</th><td><span class="badge fix">Corrigido</span></td><td>0,99% a 0,60% por faixa</td></tr>
+          <tr><th scope="row">Remessa Online PJ: ~1% a 1,3%</th><td><span class="badge part">Parcial</span></td><td>Páginas atuais: a partir de 1,3%; a redução por volume não está publicada</td></tr>
           <tr><th scope="row">Remessa integra com Nubank PJ</th><td><span class="badge fix">Corrigido</span></td><td>Valia só para empresa de um dono; Nubank diz hoje que não opera com o exterior</td></tr>
           <tr><th scope="row">Remessa gera invoice</th><td><span class="badge ok">Confirmado</span></td><td>Gerador gratuito de invoice</td></tr>
           <tr><th scope="row">Inter: só wire, spread ~1%</th><td><span class="badge part">Parcial</span></td><td>Tem ACH (routing e account); spread não publicado</td></tr>
@@ -375,8 +432,8 @@
           <tr><th scope="row">PIS e Cofins isentos com ingresso comprovado</th><td><span class="badge part">Parcial</span></td><td>Certo; no Presumido a base é a MP 2.158-35; saldo lá fora dispensa o ingresso</td></tr>
           <tr><th scope="row">NFS-e de exportação por invoice e comprovante de câmbio</th><td><span class="badge ok">Confirmado</span></td><td>Boa prática, no padrão nacional desde 2026</td></tr>
           <tr><th scope="row">Receita da PJ no CPF do sócio cria problema fiscal</th><td><span class="badge ok">Confirmado</span></td><td>Omissão de receita na PJ; presunção de renda no sócio</td></tr>
-          <tr><th scope="row">Diferença anual entre Stripe e fintechs passa de US$ 8 mil</th><td><span class="badge fix">Corrigido</span></td><td>Pelos números do resumo, de US$ 7.200 a US$ 15.840; revisado, passa de US$ 12 mil</td></tr>
-          <tr><th scope="row">Entre as fintechs, algumas centenas de dólares</th><td><span class="badge fix">Corrigido</span></td><td>Pelo resumo, até US$ 1.440; revisado, de US$ 600 a US$ 1.740</td></tr>
+          <tr><th scope="row">Diferença anual entre Stripe e fintechs passa de US$ 8 mil</th><td><span class="badge fix">Corrigido</span></td><td>Pelos números do resumo, de US$ 7.200 a US$ 15.840; revisado, passa de US$ 11 mil</td></tr>
+          <tr><th scope="row">Entre as fintechs, algumas centenas de dólares</th><td><span class="badge fix">Corrigido</span></td><td>Pelo resumo, até US$ 1.440; revisado, até US$ 1.980</td></tr>
         </tbody>
       </table>
     </div>
@@ -386,7 +443,7 @@
 <section id="alertas">
   <div class="wrap two">
     <div>
-      <div class="section-head"><span class="eyebrow">08 · Cuidados</span><h2>Alertas</h2></div>
+      <div class="section-head"><span class="eyebrow">09 · Cuidados</span><h2>Alertas</h2></div>
       <ul class="alerts">
         <li><b>"Taxa zero" quase sempre esconde spread.</b> Compare o valor líquido em reais que caiu na conta.</li>
         <li><b>ACH antes de wire.</b> Wire tem tarifa e pode ter banco intermediário cobrando no caminho.</li>
@@ -395,10 +452,11 @@
       </ul>
     </div>
     <div>
-      <div class="section-head"><span class="eyebrow">09 · Execução</span><h2>Próximos passos</h2></div>
+      <div class="section-head"><span class="eyebrow">10 · Execução</span><h2>Próximos passos</h2></div>
       <ol class="steps">
         <li>Mandar as três perguntas à Wise durante a validação.</li>
-        <li>Abrir a segunda conta, Remessa Online PJ ou Husky, no CNPJ.</li>
+        <li>Abrir a segunda conta no CNPJ. Com sócios, a Remessa Online é a opção confirmada: enviar o Kit Cadastral PJ e assinar um contrato de prestação de serviços com cada cliente recorrente.</li>
+        <li>Perguntar ao suporte da Remessa, por escrito, se o câmbio da "Prestação de Serviço" sai registrado como receita de exportação, com IOF zero.</li>
         <li>Na próxima invoice, pedir a dois clientes que paguem por ACH ou wire, um em cada plataforma, e converter no mesmo dia. Comparar o líquido em reais e a natureza no comprovante.</li>
         <li>Validar com o contador a NFS-e de exportação, o comprovante de câmbio de cada plataforma e a informação à Receita do saldo em dólar.</li>
         <li>Migrar os clientes recorrentes para a vencedora e manter a outra como contingência.</li>
@@ -409,7 +467,7 @@
 
 <section id="fontes">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">10 · Referências</span><h2>Fontes</h2></div>
+    <div class="section-head"><span class="eyebrow">11 · Referências</span><h2>Fontes</h2></div>
     <ul class="sources">
       <li><a href="https://wise.com/help/articles/7hdqRgpo7Otr84XRtMBdqv/opening-a-wise-account-for-your-brazilian-business" target="_blank" rel="noopener noreferrer">Wise: conta para empresa brasileira</a></li>
       <li><a href="https://wise.com/br/pricing/business/receive" target="_blank" rel="noopener noreferrer">Wise: tarifas de recebimento</a></li>
@@ -422,6 +480,12 @@
       <li><a href="https://www.arqfinance.com/help/articles/arq-business-costs-and-fees" target="_blank" rel="noopener noreferrer">ARQ Business: custos</a></li>
       <li><a href="https://www.arqfinance.com/pt-AR/help/articles/from-which-countries-can-i-use-arq-business" target="_blank" rel="noopener noreferrer">ARQ Business: países e redes</a></li>
       <li><a href="https://www.remessaonline.com.br/blog/recebimento-do-exterior-para-pessoa-juridica-como-funciona/" target="_blank" rel="noopener noreferrer">Remessa Online: recebimento PJ</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/cadastro-da-minha-empresa" target="_blank" rel="noopener noreferrer">Remessa Online: cadastro da empresa</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/como-receber-remessa-online-for-business" target="_blank" rel="noopener noreferrer">Remessa Online: como receber na conta PJ</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/quais-sao-os-documentos-necessarios-para-receber-do-exterior" target="_blank" rel="noopener noreferrer">Remessa Online: documentos por recebimento</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/por-que-enviar-o-contrato-de-prestacao-de-servico" target="_blank" rel="noopener noreferrer">Remessa Online: contrato de prestação de serviço</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/documentos-para-receber-remessa-for-business" target="_blank" rel="noopener noreferrer">Remessa Online: documentos PJ (rótulo trocado)</a></li>
+      <li><a href="https://ajuda.remessaonline.com.br/o-que-e-e-como-criar-uma-invoice" target="_blank" rel="noopener noreferrer">Remessa Online: como criar uma invoice</a></li>
       <li><a href="https://blog.nubank.com.br/nubank-pj-transferencias-internacionais/" target="_blank" rel="noopener noreferrer">Nubank PJ: transferências internacionais</a></li>
       <li><a href="https://inter.co/empresas/global-account-business/" target="_blank" rel="noopener noreferrer">Inter Global Account Business</a></li>
       <li><a href="https://wise.com/br/blog/c6bank-conta-global-pj" target="_blank" rel="noopener noreferrer">C6 Conta Global PJ (análise da Wise)</a></li>
