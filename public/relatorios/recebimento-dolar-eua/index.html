@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recebimento em dólar de clientes nos EUA · Comparativo revisado | Albatroz Studio</title>
+<meta name="description" content="Comparativo revisado de plataformas para uma PJ brasileira receber em dólar de clientes nos EUA: Wise, Husky, Remessa Online, ARQ, Inter, C6, Payoneer, Stripe e PayPal, com a base fiscal da exportação de serviços.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="../assets/colors_and_type.css">
+<style>
+  :root {
+    /* veredito: semântica sobre os tokens da marca */
+    --v-ok: var(--c-army);
+    --v-fix: var(--c-accent-500);
+    --v-part: var(--c-medium-3);
+    --v-unk: var(--c-slate);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg-page); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  p, li { max-width: 72ch; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .top-stripe { position: fixed; top: 0; left: 0; right: 0; height: 7px; background: var(--c-accent-500); z-index: 100; }
+  nav.main-nav { position: sticky; top: 7px; z-index: 90; background: var(--bg-page); border-bottom: 1px solid var(--border-quiet); }
+  .nav-inner { display: flex; align-items: center; gap: 24px; padding-block: 14px; }
+  .nav-inner img { height: 22px; width: auto; }
+  .nav-links { display: flex; gap: 20px; margin-left: auto; }
+  .nav-links a { font-weight: 700; font-size: 11px; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--fg-muted); padding: 6px 0; }
+  .nav-links a:hover { color: var(--c-accent-500); opacity: 1; }
+  a:focus-visible { outline: 2px solid var(--c-accent-500); outline-offset: 3px; }
+  @media (max-width: 860px) { .nav-links { display: none; } }
+
+  .hero { padding: 80px 0 56px; }
+  .hero .eyebrow { display: block; margin: 0 0 20px; }
+  .hero h1 { margin: 0 0 24px; font-size: clamp(36px, 5.6vw, 68px); text-wrap: balance; max-width: 18ch; }
+  .hero .lead { margin: 0 0 36px; max-width: 62ch; }
+  .rule--accent { display: block; margin: 0 0 36px; }
+  .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 32px; border-top: 1px solid var(--border-quiet); padding-top: 24px; margin: 0; }
+  .meta-grid dt { font-weight: 700; font-size: 11px; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--fg-muted); margin: 0 0 4px; }
+  .meta-grid dd { margin: 0; font-size: 15px; color: var(--fg-strong); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--border-quiet); border: 1px solid var(--border-quiet); }
+  .kpi { background: var(--bg-card); padding: 26px 24px 24px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .kpi .lbl { font-weight: 700; font-size: 11px; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--fg-muted); line-height: 1.4; }
+  .kpi .val { font-family: var(--font-headline); font-size: clamp(38px, 4.2vw, 54px); line-height: 1; color: var(--fg-strong); font-variant-numeric: tabular-nums; }
+  .kpi.accent .val { color: var(--c-accent-500); }
+  .kpi .sub { font-size: 13.5px; color: var(--fg-muted); line-height: 1.5; }
+
+  section { padding: var(--space-xl) 0; border-top: 1px solid var(--border-quiet); }
+  section.first { border-top: 0; padding-top: 0; }
+  .section-head { max-width: 68ch; margin: 0 0 var(--space-m); }
+  .section-head .eyebrow { display: block; margin: 0 0 var(--space-xs); }
+  .section-head h2 { margin: 0 0 var(--space-xs); text-wrap: balance; }
+  .section-head .lead { margin: 0; font-size: 18px; }
+  h3 { font-size: 20px; margin: 0 0 10px; }
+
+  /* veredito */
+  .badge { display: inline-block; font-weight: 800; font-size: 10.5px; letter-spacing: var(--ls-caps); text-transform: uppercase; padding: 4px 8px 3px; border: 1.5px solid currentColor; white-space: nowrap; line-height: 1.3; }
+  .badge.ok { color: var(--v-ok); }
+  .badge.fix { color: #fff; background: var(--v-fix); border-color: var(--v-fix); }
+  .badge.part { color: var(--c-charcoal); background: var(--c-bg-warm); border-color: var(--v-part); }
+  .badge.unk { color: var(--v-unk); border-style: dashed; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin: 0 0 24px; padding: 0; font-size: 13.5px; color: var(--fg-muted); }
+  .legend li { display: flex; align-items: center; gap: 8px; max-width: none; }
+
+  .changes { list-style: none; margin: 0; padding: 0; counter-reset: c; border-top: 2px solid var(--c-charcoal); }
+  .changes li { counter-increment: c; display: grid; grid-template-columns: 56px 1fr; gap: 8px 20px; padding: 22px 0; border-bottom: 1px solid var(--border-quiet); max-width: none; }
+  .changes li::before { content: counter(c, decimal-leading-zero); font-family: var(--font-headline); font-size: 34px; line-height: 1; color: var(--c-accent-500); }
+  .changes h3 { font-size: 18px; margin: 0 0 6px; }
+  .changes p { margin: 0; font-size: 15.5px; }
+
+  .reco { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+  .card { background: var(--bg-card); border: 1px solid var(--border-quiet); padding: 26px 26px 22px; min-width: 0; }
+  .card .step { font-weight: 700; font-size: 11px; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--c-accent-500); display: block; margin-bottom: 10px; }
+  .card p, .card li { font-size: 15px; }
+  .card ul, .card ol { padding-left: 20px; margin: 10px 0 0; }
+  .card li + li { margin-top: 8px; }
+  .callout { margin-top: 28px; background: var(--c-army); color: var(--c-offwhite); padding: 28px 30px; }
+  .callout p { color: var(--c-offwhite); margin: 0; font-size: 17px; max-width: 70ch; }
+  .callout b { color: #fff; }
+  .callout .highlight-phrase { color: var(--c-offwhite); display: block; margin-bottom: 10px; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border-quiet); background: var(--bg-card); -webkit-overflow-scrolling: touch; }
+  .table-wrap:focus-visible { outline: 2px solid var(--c-accent-500); }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.data th, table.data td { padding: 12px 12px; border-bottom: 1px solid var(--border-quiet); text-align: left; vertical-align: top; line-height: 1.45; }
+  table.data thead th { font-weight: 700; font-size: 11px; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--fg-muted); border-bottom: 2px solid var(--c-charcoal); background: var(--bg-card); white-space: nowrap; }
+  table.data tbody th { font-weight: 700; color: var(--fg-strong); position: sticky; left: 0; background: var(--bg-card); min-width: 150px; box-shadow: 1px 0 0 var(--border-quiet); }
+  table.data td.r, table.data th.r { text-align: right; white-space: nowrap; }
+  table.data tr.top th, table.data tr.top td { background: #FBF6EE; }
+  table.data tr.top th::after { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--c-accent-500); margin-left: 8px; vertical-align: 1px; }
+  table.data tr.out td, table.data tr.out th { color: var(--fg-muted); }
+  table.wide { min-width: 1040px; }
+  table.audit { min-width: 920px; }
+  table.audit td:nth-child(2) { white-space: nowrap; }
+  .t-note { font-size: 13px; color: var(--fg-muted); margin: 12px 0 0; }
+  .scroll-hint { display: none; font-size: 12px; color: var(--fg-muted); margin: 0 0 8px; }
+  @media (max-width: 860px) { .scroll-hint { display: block; } }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px 40px; }
+  .tax h3 { font-family: var(--font-body); font-size: 17px; margin: 0 0 6px; }
+  .tax p { font-size: 15px; margin: 0; }
+  .tax .bar-accent { width: 40px; height: 3px; background: var(--c-accent-500); margin-bottom: 14px; }
+
+  .notes { display: grid; gap: 0; border-top: 2px solid var(--c-charcoal); }
+  .note { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: 8px 32px; padding: 22px 0; border-bottom: 1px solid var(--border-quiet); }
+  .note h3 { font-size: 17px; margin: 0; }
+  .note p { margin: 0; font-size: 15px; }
+  .note p + p { margin-top: 10px; }
+  @media (max-width: 640px) { .note { grid-template-columns: 1fr; } }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 0; border-top: 2px solid var(--c-charcoal); }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border-quiet); max-width: none; font-size: 16px; }
+  ol.steps li::before { content: counter(s); font-family: var(--font-headline); font-size: 26px; line-height: 1; color: var(--c-army); }
+
+  ul.alerts { margin: 0; padding-left: 20px; }
+  ul.alerts li { margin: 0 0 12px; font-size: 15.5px; }
+
+  ul.sources { columns: 2 320px; column-gap: 40px; margin: 0; padding-left: 18px; font-size: 14px; }
+  ul.sources li { margin: 0 0 8px; break-inside: avoid; }
+  ul.sources a { overflow-wrap: anywhere; }
+
+  footer.brand-footer { background: var(--c-army); color: var(--c-offwhite); padding: 64px 0 36px; }
+  footer.brand-footer img { height: 34px; margin-bottom: 20px; }
+  footer.brand-footer p { color: #D8D6C9; font-size: 14.5px; margin: 0 0 28px; max-width: 60ch; }
+  footer.brand-footer .fine { font-size: 12px; color: #C3C0AA; border-top: 1px solid rgba(242,237,228,.2); padding-top: 18px; margin: 0; max-width: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print { .top-stripe, nav.main-nav { display: none; } section { padding: 32px 0; } .table-wrap { overflow: visible; } table.wide, table.audit { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+<nav class="main-nav" aria-label="Seções">
+  <div class="wrap nav-inner">
+    <img src="../assets/logo-horizontal--army.svg" alt="Albatroz Studio">
+    <div class="nav-links">
+      <a href="#mudou">O que mudou</a>
+      <a href="#recomendacao">Recomendação</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#simulacao">Simulação</a>
+      <a href="#fiscal">Base fiscal</a>
+      <a href="#auditoria">Auditoria</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow eyebrow--accent">Estudo interno · Financeiro</span>
+    <h1>Recebimento em dólar de clientes nos EUA</h1>
+    <p class="lead">Comparativo revisado das plataformas para a Albatroz Studio receber de clientes americanos no CNPJ, como exportação de serviços. Cada afirmação do resumo original foi conferida na fonte primária: site e central de ajuda das empresas, Planalto, Banco Central, Receita e IRS.</p>
+    <span class="rule--accent"></span>
+    <dl class="meta-grid">
+      <div><dt>Revisado em</dt><dd>01/12/2026</dd></div>
+      <div><dt>Empresa</dt><dd>Sociedade limitada, conta Wise Business em validação</dd></div>
+      <div><dt>Câmbio de referência</dt><dd class="num">R$ 5,57 por US$ 1</dd></div>
+      <div><dt>Afirmações conferidas</dt><dd class="num">35: 15 confirmadas, 9 corrigidas, 8 parciais, 3 sem fonte</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="first">
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi accent"><div class="lbl">Custo real da Wise hoje</div><div class="val num">0,8–0,9%</div><div class="sub">O resumo dizia ~0,4%. A diferença é o IOF de 0,38% que a Wise aplica na conversão.</div></div>
+      <div class="kpi"><div class="lbl">Husky sem cupom</div><div class="val num">1,2%</div><div class="sub">O site promete "no máximo 1%". A calculadora mostra 1,2% como padrão.</div></div>
+      <div class="kpi"><div class="lbl">Remessa Online PJ</div><div class="val num">0,6–0,99%</div><div class="sub">Por faixa de valor. O resumo dizia 1% a 1,3%.</div></div>
+      <div class="kpi"><div class="lbl">PayPal com conversão</div><div class="val num">~10%</div><div class="sub">O resumo dizia 4% a 7%. Stripe fica perto de 6%.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="mudou">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 · Revisão</span>
+      <h2>O que mudou em relação ao resumo</h2>
+      <p class="lead">Sete correções mudam a recomendação. As duas primeiras tocam a conta Wise que está em validação.</p>
+    </div>
+    <ol class="changes">
+      <li><div><h3>A Wise aceita LTDA, com regra de dono único</h3><p>O artigo da Wise para empresas brasileiras aceita "Sociedade Limitada Unipessoal ou Sociedade Empresária Limitada" (natureza 206-2) e exige que a empresa tenha <b>um único dono com 100% das cotas</b>. Com mais de um sócio, a verificação pode travar nessa regra. O artigo genérico da central de ajuda, ainda com a lista antiga (EI, SLU, sociedade de advocacia), foi a origem do erro no resumo.</p></div></li>
+      <li><div><h3>A Wise cobra 0,38% de IOF ao converter para reais</h3><p>O site da conta empresarial anuncia "apenas 0,38% de IOF", e a API de preços soma esse imposto à tarifa. A lei zera o IOF da receita de exportação de serviços (Decreto 6.306/2007, art. 15-B, I). Medido na API: 0,87% em US$ 10 mil (0,49% de tarifa Wise mais 0,38% de IOF) e 0,78% em US$ 200 mil.</p></div></li>
+      <li><div><h3>Husky custa 1,2% sem cupom</h3><p>O 1% aparece com cupom de indicação. O câmbio é fechado pelo Ouribank, e a Husky atua como correspondente cambial. Nenhuma fonte oficial confirma ACH; o recebimento é por wire e SWIFT.</p></div></li>
+      <li><div><h3>Remessa Online PJ ficou mais barata do que parecia</h3><p>A tabela de recebimento PJ vai de 0,99% (até R$ 50 mil) a 0,60% (acima de R$ 200 mil). A integração com o Nubank PJ saiu: valia só para empresa de um dono, e o blog do Nubank, atualizado em 19/08/2026, diz que o banco não envia nem recebe do exterior.</p></div></li>
+      <li><div><h3>ARQ caiu na ordem</h3><p>O 0,5% "de entrada" do resumo é a tarifa de converter reais em USDc, que não se aplica a quem recebe do exterior. A conversão para reais vem embutida na cotação, sem taxa publicada. A corretora cripto da ARQ ainda aguarda autorização do Banco Central, e o fluxo não gera contrato de câmbio com natureza de exportação.</p></div></li>
+      <li><div><h3>Cartão custa mais caro</h3><p>PayPal Brasil soma 4,79% + 1,61% internacional + US$ 0,30 + 3,5% de conversão, perto de 10%. Stripe Brasil soma 3,99% + R$ 0,39 + 2% internacional, perto de 6%.</p></div></li>
+      <li><div><h3>Duas contas do resumo não fechavam</h3><p>"Passa de US$ 8 mil por ano" entre Stripe e as fintechs: com os números do próprio resumo dava de US$ 7.200 a US$ 15.840. "Algumas centenas de dólares" entre as fintechs chegava a US$ 1.440.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="recomendacao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 · Decisão</span>
+      <h2>Recomendação revisada</h2>
+      <p class="lead">Continuar com a Wise, desde que ela responda três perguntas, e abrir uma segunda conta que feche câmbio de exportação no CNPJ.</p>
+    </div>
+    <div class="reco">
+      <div class="card">
+        <span class="step">Agora · durante a validação</span>
+        <h3>Três perguntas ao suporte da Wise</h3>
+        <ol>
+          <li>A LTDA com mais de um sócio passa na verificação, apesar da regra de dono único? Pule se você tem 100% das cotas.</li>
+          <li>No ingresso de USD na conta PJ, o câmbio sai classificado como receita de exportação de serviços, com IOF zero, ou com 0,38%?</li>
+          <li>A Wise emite contrato ou comprovante de câmbio no CNPJ, com natureza da operação e VET, para o contador?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <span class="step">Em paralelo</span>
+        <h3>Segunda conta: Remessa Online PJ ou Husky</h3>
+        <p>As duas fecham câmbio no CNPJ por instituição autorizada. A Remessa sai mais barata em valor alto (0,75% a 0,60%). A Husky tem tarifa simples e produto feito para exportação de serviços.</p>
+      </div>
+      <div class="card">
+        <span class="step">Fora por enquanto</span>
+        <h3>ARQ, Avenue e Nomad PF</h3>
+        <p>ARQ só entra com documento de câmbio de exportação no CNPJ, por escrito. A rota cripto não traz vantagem fiscal, porque o IOF da exportação já é zero pela via de câmbio. Avenue e Nomad conta internacional são contas de pessoa física.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="highlight-phrase">O maior ganho está no canal.</span>
+      <p>Tirar o cliente do cartão (Stripe, PayPal) e levá-lo para ACH ou wire derruba o custo de 6% a 10% para menos de 1%. Em US$ 20 mil por mês, isso vale mais de <b>US$ 12 mil por ano</b>. A diferença entre as três melhores fintechs fica entre US$ 600 e US$ 1.740.</p>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 · Plataformas</span>
+      <h2>Tabela comparativa revisada</h2>
+      <p class="lead">Ordenada pelo custo total verificado. As linhas em destaque são as candidatas.</p>
+    </div>
+    <p class="scroll-hint">Arraste a tabela para o lado para ver todas as colunas.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela comparativa de plataformas">
+      <table class="data wide">
+        <thead><tr><th scope="col">Plataforma</th><th scope="col">Aceita a LTDA</th><th scope="col">Como o cliente paga</th><th scope="col">Receber</th><th scope="col">Converter em BRL</th><th scope="col">Custo total</th><th scope="col">Veredito</th></tr></thead>
+        <tbody>
+          <tr class="top"><th scope="row">Wise Business</th><td>Sim, com regra de dono único (100%)</td><td>ACH ou wire em dados nos EUA</td><td>ACH grátis; wire e SWIFT US$ 6,11</td><td>Tarifa Wise 0,49% a 0,40% + IOF 0,38%</td><td>0,78% a 0,87% medido; ~0,45% se o IOF for zerado</td><td>Melhor custo se a Wise classificar como exportação</td></tr>
+          <tr class="top"><th scope="row">Remessa Online PJ</th><td>Sim</td><td>Dados internacionais em nome da empresa</td><td>Incluído, mais "tarifa externa" sem valor publicado</td><td>0,99% a 0,60% por faixa (tabela de 02/2025)</td><td>0,6% a 1%</td><td>Melhor em valor alto</td></tr>
+          <tr class="top"><th scope="row">Husky (Nomad)</th><td>PJ sim; vários sócios não confirmado</td><td>Wire e SWIFT; ACH não confirmado</td><td>Incluído</td><td>1,2% padrão; 1% com cupom; US$ 10 até US$ 1.000</td><td>1% a 1,2%</td><td>Tarifa simples; câmbio pelo Ouribank</td></tr>
+          <tr><th scope="row">Inter Global Business</th><td>Sim</td><td>ACH e wire (routing e account)</td><td>Sem tarifa publicada</td><td>Spread não publicado</td><td>Não verificável</td><td>Simular antes</td></tr>
+          <tr class="out"><th scope="row">ARQ Business</th><td>Sim</td><td>ACH e wire doméstico; sem SWIFT</td><td>Grátis 12 meses; depois US$ 3 (ACH) e US$ 10 (wire)</td><td>Spread embutido, não publicado</td><td>Não verificável</td><td>Sem contrato de câmbio de exportação</td></tr>
+          <tr class="out"><th scope="row">C6 Global Empresas</th><td>Sim</td><td>Wire</td><td>US$ 10 por wire</td><td>Spread de 2% (4% fora do horário)</td><td>~2,2%</td><td>Caro</td></tr>
+          <tr class="out"><th scope="row">Payoneer</th><td>Sim</td><td>ACH 1%; cartão até 3,99%</td><td>1%</td><td>Saque em BRL de 1% a 4%</td><td>2% a 5%</td><td>Para marketplace</td></tr>
+          <tr class="out"><th scope="row">Stripe Brasil</th><td>Sim</td><td>Cartão</td><td>3,99% + R$ 0,39 + 2% internacional</td><td>Conversão do lojista não publicada</td><td>~6%</td><td>Caro para B2B recorrente</td></tr>
+          <tr class="out"><th scope="row">PayPal Brasil</th><td>Sim</td><td>Cartão e saldo PayPal</td><td>4,79% + 1,61% + US$ 0,30</td><td>Spread de 3,5%</td><td>~10%</td><td>O mais caro</td></tr>
+          <tr class="out"><th scope="row">Avenue</th><td>Não (PF)</td><td>ACH ou wire</td><td>Variável</td><td>Spread</td><td>n/a</td><td>Conta de pessoa física</td></tr>
+          <tr class="out"><th scope="row">Nomad internacional</th><td>Não (PF)</td><td>ACH ou wire</td><td>Grátis</td><td>0,38% + a partir de 1% + US$ 10</td><td>n/a</td><td>Para PJ, a Nomad oferece a Husky</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-note">Bancos tradicionais fecham câmbio de exportação com contrato formal, mas cobram tarifa fixa por operação (R$ 250 no Banco do Brasil, R$ 675 no Bradesco PJ, pelas tabelas públicas) e spread negociado. Compensam só com volume alto.</p>
+  </div>
+</section>
+
+<section id="simulacao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">04 · Simulação</span>
+      <h2>Quanto custa por mês e por ano</h2>
+      <p class="lead">Custo aproximado de plataforma e conversão. A Wise aparece duas vezes: como cobra hoje e com o IOF zerado, se ela classificar o câmbio como exportação.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Simulação de custo mensal e anual">
+      <table class="data">
+        <thead><tr><th scope="col">Plataforma</th><th scope="col" class="r">US$ 5.000/mês</th><th scope="col" class="r">US$ 20.000/mês</th><th scope="col" class="r">12 meses a US$ 20.000</th></tr></thead>
+        <tbody>
+          <tr class="top"><th scope="row">Wise, IOF zerado</th><td class="r">~US$ 25</td><td class="r">~US$ 95</td><td class="r">~US$ 1.140</td></tr>
+          <tr class="top"><th scope="row">Remessa Online PJ</th><td class="r">~US$ 50</td><td class="r">~US$ 150</td><td class="r">~US$ 1.800</td></tr>
+          <tr><th scope="row">Wise, como cobra hoje</th><td class="r">~US$ 44</td><td class="r">~US$ 172</td><td class="r">~US$ 2.064</td></tr>
+          <tr><th scope="row">Husky</th><td class="r">US$ 50 a 60</td><td class="r">US$ 200 a 240</td><td class="r">US$ 2.400 a 2.880</td></tr>
+          <tr class="out"><th scope="row">C6 Global Empresas</th><td class="r">~US$ 110</td><td class="r">~US$ 410</td><td class="r">~US$ 4.920</td></tr>
+          <tr class="out"><th scope="row">Payoneer</th><td class="r">US$ 100 a 250</td><td class="r">US$ 400 a 1.000</td><td class="r">US$ 4.800 a 12.000</td></tr>
+          <tr class="out"><th scope="row">Stripe</th><td class="r">~US$ 300</td><td class="r">~US$ 1.200</td><td class="r">~US$ 14.400</td></tr>
+          <tr class="out"><th scope="row">PayPal</th><td class="r">~US$ 495</td><td class="r">~US$ 1.980</td><td class="r">~US$ 23.760</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="t-note">Remessa: 0,99% em US$ 5 mil (faixa até R$ 50 mil) e 0,75% em US$ 20 mil (faixa de R$ 100 mil a R$ 200 mil). Wise: tarifa medida na API em 01/12/2026. ARQ e Inter ficam fora porque não publicam o spread.</p>
+  </div>
+</section>
+
+<section id="fiscal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">05 · Base fiscal</span>
+      <h2>Receber na PJ como exportação de serviços</h2>
+      <p class="lead">A natureza da operação no câmbio decide o IOF e sustenta as isenções. Esta parte vale para qualquer plataforma.</p>
+    </div>
+    <div class="two tax">
+      <div><div class="bar-accent"></div><h3>IOF</h3><p>Zero no ingresso de receita de exportação de serviços (Decreto 6.306/2007, art. 15-B, I). Entrada com outra natureza cai no inciso XXV, incluído pelo Decreto 12.466/2025 e reescrito pelo 12.499/2025: 0,38%.</p></div>
+      <div><div class="bar-accent"></div><h3>ISS</h3><p>LC 116/2003, art. 2º, I, afasta o ISS da exportação, e o parágrafo único tributa o serviço "cujo resultado aqui se verifique". O STJ oscila entre resultado-conclusão (REsp 831.124/RJ, 2006) e resultado-fruição (AREsp 587.403/RS, 2016). Entrega usada só no mercado americano tende a se enquadrar.</p></div>
+      <div><div class="bar-accent"></div><h3>PIS e Cofins</h3><p>Lucro Real: Lei 10.637/2002, art. 5º, II, e Lei 10.833/2003, art. 6º, II. Lucro Presumido: MP 2.158-35/2001, art. 14, III. A condição é o "ingresso de divisas"; saldo mantido no exterior em nome da PJ dispensa o ingresso (Lei 11.371/2006, art. 10).</p></div>
+      <div><div class="bar-accent"></div><h3>Simples Nacional</h3><p>A receita de exportação sai do DAS para PIS, Cofins, IPI, ICMS e ISS (LC 123/2006, art. 18, §4º-A, IV, e §14). IRPJ, CSLL e CPP continuam. A exportação tem limite adicional próprio de R$ 4,8 milhões.</p></div>
+      <div><div class="bar-accent"></div><h3>IBS e CBS</h3><p>Em 2026, CBS de 0,9% e IBS de 0,1% em teste, compensáveis com PIS e Cofins; o Simples fica fora do teste (LC 214/2025, art. 348). Exportação é imune quando adquirente e destinatário estão no exterior (art. 80, redação da LC 227/2026).</p></div>
+      <div><div class="bar-accent"></div><h3>NFS-e</h3><p>Uma nota de exportação por invoice, no padrão nacional (LC 214/2025, art. 62, §7º), com o comprovante de câmbio ou o extrato da conta no exterior guardado junto. Conferir os campos de exportação do leiaute com o contador.</p></div>
+      <div><div class="bar-accent"></div><h3>Saldo em dólar lá fora</h3><p>Permitido (Lei 11.371/2006, art. 1º, redação da Lei 14.286/2021), com escrituração e informação à Receita pela IN RFB 1.801/2018: Bloco V da ECF, ou Sistema Coleta para o Simples. Multa de 0,5% ao mês sobre o não informado, até 15%. CBE ao Banco Central a partir de US$ 1 milhão em 31/12.</p></div>
+      <div><div class="bar-accent"></div><h3>Retenção nos EUA</h3><p>Não há tratado Brasil–EUA, mas serviço executado no Brasil é renda de fonte estrangeira para o IRS (Publication 515), sem retenção de 30%. O cliente pede o W-8BEN-E; marcar "Active NFFE" na parte de FATCA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="notas">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">06 · Detalhe</span>
+      <h2>Notas por plataforma</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><h3>Wise Business</h3><div><p>Entidade no Brasil: TransferWise Brasil Corretora de Câmbio Ltda. (CNPJ 36.588.217/0001-01), autorizada pelo Banco Central. Abertura de R$ 250, paga só por Pix. Sem mensalidade. A análise de cada envio de documentos leva de 1 a 4 dias úteis; o prazo de "até 10 dias úteis" do resumo não aparece em fonte oficial.</p><p>A conta PJ brasileira não recebe BRL e não faz pagamento em lote. Conversão de até R$ 250 mil por vez. Manter saldo é grátis, e o IOF só incide na conversão. A Wise não publica nada sobre natureza de exportação ou contrato de câmbio no recebimento.</p></div></div>
+      <div class="note"><h3>Remessa Online PJ</h3><div><p>Dados internacionais em nome da empresa, resgate em BRL com câmbio comercial. Tabela publicada em 25/02/2025: até R$ 50 mil, 0,99% (0,90% no resgate automático); R$ 50 mil a R$ 100 mil, 0,90%; R$ 100 mil a R$ 200 mil, 0,75%; acima, 0,60%. Gerador gratuito de invoice. Confirmar a tabela atual.</p></div></div>
+      <div class="note"><h3>Husky (Nomad)</h3><div><p>Nomad International Payments Ltda. (CNPJ 35.486.142/0001-95), prestadora de eFX; o câmbio é fechado pelo Ouribank. Dados em USD, EUR e GBP. A calculadora mostra IOF de 0,38% para alguns serviços, e o FAQ diz zero na exportação: conferir a natureza na primeira operação.</p><p>Desde 01/10/2026, a Resolução BCB 561 restringe o eFX a instituições autorizadas, com prazo até 31/05/2027 para pedir autorização.</p></div></div>
+      <div class="note"><h3>Inter Global Business</h3><div><p>Conta em dólar da PJ com routing e account number nos EUA, então aceita ACH. Abertura e manutenção sem custo. O spread de conversão não é publicado.</p></div></div>
+      <div class="note"><h3>ARQ Business</h3><div><p>Saldo em USDc e EURc. ACH e wire doméstico grátis por 12 meses, depois US$ 3 e US$ 10. Sem SWIFT internacional. Entidades: ARQ PSAV (CNPJ 61.469.681/0001-26), em transição da Resolução BCB 520; Atlas Brasil ARQ Instituição de Pagamento, para o Pix; Oslo Capital DTVM. O fluxo vende USDc por reais e paga por Pix, sem contrato de câmbio de exportação.</p></div></div>
+      <div class="note"><h3>Resoluções BCB 519, 520 e 521</h3><div><p>Todas de 10/11/2025, em vigor desde 02/02/2026. A 519 trata da autorização das prestadoras de ativos virtuais, a 520 do funcionamento, e a 521 põe no mercado de câmbio o pagamento internacional com ativo virtual e a troca de stablecoin, com informação da finalidade ao BC desde 04/05/2026. Não há decreto de IOF sobre stablecoin publicado.</p></div></div>
+      <div class="note"><h3>C6 Global Empresas</h3><div><p>Exige conta C6 Empresas. US$ 10 por wire recebido e spread de 2% em horário comercial, 4% fora dele. A página oficial recusou acesso; valores de fonte secundária de 15/10/2024.</p></div></div>
+      <div class="note"><h3>Payoneer</h3><div><p>ACH a 1%, cartão até 3,99%, saque em BRL de 1% a 4%. Tarifa anual de US$ 29,95 abaixo de US$ 6 mil recebidos em 12 meses. Não publica se entrega contrato de câmbio de exportação.</p></div></div>
+      <div class="note"><h3>Avenue e Nomad PF</h3><div><p>Contas de pessoa física, para o patrimônio do sócio depois da distribuição de lucros. Receita da empresa no CPF do sócio gera omissão de receita na PJ e presunção de renda omitida no sócio (Lei 9.430/1996, art. 42).</p></div></div>
+      <div class="note"><h3>Mercury e LLC</h3><div><p>A Mercury exige empresa constituída nos EUA. Só compensa com volume bem maior e planejamento tributário nos dois países.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="auditoria">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">07 · Auditoria</span>
+      <h2>Afirmação por afirmação</h2>
+      <p class="lead">O que o resumo original dizia, o veredito e o valor conferido.</p>
+    </div>
+    <ul class="legend">
+      <li><span class="badge ok">Confirmado</span> bate com a fonte oficial</li>
+      <li><span class="badge fix">Corrigido</span> valor ou fato errado</li>
+      <li><span class="badge part">Parcial</span> certo em parte, ou desatualizado</li>
+      <li><span class="badge unk">Sem fonte</span> nenhuma fonte oficial confirma</li>
+    </ul>
+    <p class="scroll-hint">Arraste a tabela para o lado para ver todas as colunas.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Auditoria das afirmações do resumo">
+      <table class="data audit">
+        <thead><tr><th scope="col">Afirmação do resumo</th><th scope="col">Veredito</th><th scope="col">O que a fonte diz</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wise só aceita EI, MEI, SLU e sociedade de advocacia</th><td><span class="badge fix">Corrigido</span></td><td>Aceita também Sociedade Empresária Limitada (206-2), com um único dono de 100%</td></tr>
+          <tr><th scope="row">Wise: abertura de R$ 250</th><td><span class="badge ok">Confirmado</span></td><td>R$ 250, tarifa única, paga por Pix</td></tr>
+          <tr><th scope="row">Wise: verificação em até 10 dias úteis</th><td><span class="badge unk">Sem fonte</span></td><td>Cada envio de documentos é analisado em 1 a 4 dias úteis</td></tr>
+          <tr><th scope="row">Wise: ACH grátis, wire US$ 6,11</th><td><span class="badge ok">Confirmado</span></td><td>Doméstico grátis; wire e SWIFT US$ 6,11</td></tr>
+          <tr><th scope="row">Wise: conversão a partir de ~0,4%, custo total 0,4% a 0,8%</th><td><span class="badge fix">Corrigido</span></td><td>Tarifa USD→BRL de 0,49% a 0,40% mais IOF de 0,38%: 0,78% a 0,87%</td></tr>
+          <tr><th scope="row">Wise fecha câmbio no CNPJ como exportação</th><td><span class="badge unk">Sem fonte</span></td><td>Nenhuma página oficial trata da natureza; o material público aplica 0,38%</td></tr>
+          <tr><th scope="row">Wise e outras permitem segurar o dólar</th><td><span class="badge ok">Confirmado</span></td><td>Saldo grátis; IOF só na conversão</td></tr>
+          <tr><th scope="row">Husky: no máximo 1% acima de US$ 1.000; US$ 10 até US$ 1.000</th><td><span class="badge part">Parcial</span></td><td>Texto confirma; calculadora mostra 1,2% sem cupom</td></tr>
+          <tr><th scope="row">Husky aceita PF ou PJ</th><td><span class="badge ok">Confirmado</span></td><td>Aceita PJ; tipos societários não publicados</td></tr>
+          <tr><th scope="row">Husky: cliente paga por ACH ou wire</th><td><span class="badge part">Parcial</span></td><td>Wire e SWIFT confirmados; ACH sem fonte oficial</td></tr>
+          <tr><th scope="row">Husky: câmbio comercial, sem spread</th><td><span class="badge ok">Confirmado</span></td><td>Câmbio comercial, fechado pelo Ouribank</td></tr>
+          <tr><th scope="row">Husky entrega documentação para a contabilidade</th><td><span class="badge unk">Sem fonte</span></td><td>Central de ajuda recusou acesso; pedir modelo do comprovante</td></tr>
+          <tr><th scope="row">ARQ: 0,5% na entrada e 0,3% na saída, ~0,8%</th><td><span class="badge fix">Corrigido</span></td><td>0,5% é reais para USDc; conversão para BRL sem taxa publicada; ACH US$ 3 após 12 meses</td></tr>
+          <tr><th scope="row">ARQ aceita PJ</th><td><span class="badge ok">Confirmado</span></td><td>ARQ Business atende CNPJ</td></tr>
+          <tr><th scope="row">ARQ regulada por meio da Atlas Brasil</th><td><span class="badge part">Parcial</span></td><td>A Atlas cuida do Pix; a parte cripto é da ARQ PSAV, ainda sem autorização</td></tr>
+          <tr><th scope="row">ARQ: rendimento sobre saldo em USDc</th><td><span class="badge part">Parcial</span></td><td>Confirmado para pessoa física; não achado para a conta Business</td></tr>
+          <tr><th scope="row">Resoluções BCB 519, 520 e 521 tratam pagamento com ativo virtual como câmbio, desde 2026</th><td><span class="badge ok">Confirmado</span></td><td>De 10/11/2025, em vigor desde 02/02/2026; a 521 faz esse enquadramento</td></tr>
+          <tr><th scope="row">Remessa Online PJ: ~1% a 1,3%</th><td><span class="badge fix">Corrigido</span></td><td>0,99% a 0,60% por faixa</td></tr>
+          <tr><th scope="row">Remessa integra com Nubank PJ</th><td><span class="badge fix">Corrigido</span></td><td>Valia só para empresa de um dono; Nubank diz hoje que não opera com o exterior</td></tr>
+          <tr><th scope="row">Remessa gera invoice</th><td><span class="badge ok">Confirmado</span></td><td>Gerador gratuito de invoice</td></tr>
+          <tr><th scope="row">Inter: só wire, spread ~1%</th><td><span class="badge part">Parcial</span></td><td>Tem ACH (routing e account); spread não publicado</td></tr>
+          <tr><th scope="row">C6: US$ 10 por wire, spread não divulgado</th><td><span class="badge part">Parcial</span></td><td>US$ 10 confirmado; spread de 2% (4% fora do horário)</td></tr>
+          <tr><th scope="row">Payoneer: ACH 1%, cartão 3,99%, saque 1% a 4%</th><td><span class="badge ok">Confirmado</span></td><td>Cartão é "até 3,99%"; tarifa anual de US$ 29,95 abaixo de US$ 6 mil</td></tr>
+          <tr><th scope="row">Stripe e PayPal: 4% a 7%</th><td><span class="badge fix">Corrigido</span></td><td>Stripe ~6%; PayPal ~10% com conversão</td></tr>
+          <tr><th scope="row">Avenue é só pessoa física</th><td><span class="badge ok">Confirmado</span></td><td>Conta para empresa existe só para sede no exterior</td></tr>
+          <tr><th scope="row">Nomad internacional: grátis para receber, ~1% + IOF</th><td><span class="badge fix">Corrigido</span></td><td>0,38% + conversão a partir de 1% + US$ 10 no saque</td></tr>
+          <tr><th scope="row">LLC e Mercury só com volume maior</th><td><span class="badge ok">Confirmado</span></td><td>Mercury exige empresa constituída nos EUA</td></tr>
+          <tr><th scope="row">IOF zero na exportação, art. 15-B, I</th><td><span class="badge ok">Confirmado</span></td><td>Texto vigente após os decretos de 2025</td></tr>
+          <tr><th scope="row">"Não especificada" paga 0,38%</th><td><span class="badge part">Parcial</span></td><td>Valor certo; base agora é o inciso XXV do art. 15-B</td></tr>
+          <tr><th scope="row">ISS não incide na exportação com resultado no exterior</th><td><span class="badge ok">Confirmado</span></td><td>LC 116, art. 2º, I e parágrafo único; STJ decide caso a caso</td></tr>
+          <tr><th scope="row">PIS e Cofins isentos com ingresso comprovado</th><td><span class="badge part">Parcial</span></td><td>Certo; no Presumido a base é a MP 2.158-35; saldo lá fora dispensa o ingresso</td></tr>
+          <tr><th scope="row">NFS-e de exportação por invoice e comprovante de câmbio</th><td><span class="badge ok">Confirmado</span></td><td>Boa prática, no padrão nacional desde 2026</td></tr>
+          <tr><th scope="row">Receita da PJ no CPF do sócio cria problema fiscal</th><td><span class="badge ok">Confirmado</span></td><td>Omissão de receita na PJ; presunção de renda no sócio</td></tr>
+          <tr><th scope="row">Diferença anual entre Stripe e fintechs passa de US$ 8 mil</th><td><span class="badge fix">Corrigido</span></td><td>Pelos números do resumo, de US$ 7.200 a US$ 15.840; revisado, passa de US$ 12 mil</td></tr>
+          <tr><th scope="row">Entre as fintechs, algumas centenas de dólares</th><td><span class="badge fix">Corrigido</span></td><td>Pelo resumo, até US$ 1.440; revisado, de US$ 600 a US$ 1.740</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="alertas">
+  <div class="wrap two">
+    <div>
+      <div class="section-head"><span class="eyebrow">08 · Cuidados</span><h2>Alertas</h2></div>
+      <ul class="alerts">
+        <li><b>"Taxa zero" quase sempre esconde spread.</b> Compare o valor líquido em reais que caiu na conta.</li>
+        <li><b>ACH antes de wire.</b> Wire tem tarifa e pode ter banco intermediário cobrando no caminho.</li>
+        <li><b>Natureza do câmbio em toda operação.</b> Se o comprovante sair como "demais operações", a empresa pagou 0,38% indevido e enfraquece a prova da isenção de PIS e Cofins.</li>
+        <li><b>Saldo em dólar é aposta cambial</b> e exige informação à Receita.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="section-head"><span class="eyebrow">09 · Execução</span><h2>Próximos passos</h2></div>
+      <ol class="steps">
+        <li>Mandar as três perguntas à Wise durante a validação.</li>
+        <li>Abrir a segunda conta, Remessa Online PJ ou Husky, no CNPJ.</li>
+        <li>Na próxima invoice, pedir a dois clientes que paguem por ACH ou wire, um em cada plataforma, e converter no mesmo dia. Comparar o líquido em reais e a natureza no comprovante.</li>
+        <li>Validar com o contador a NFS-e de exportação, o comprovante de câmbio de cada plataforma e a informação à Receita do saldo em dólar.</li>
+        <li>Migrar os clientes recorrentes para a vencedora e manter a outra como contingência.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="fontes">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">10 · Referências</span><h2>Fontes</h2></div>
+    <ul class="sources">
+      <li><a href="https://wise.com/help/articles/7hdqRgpo7Otr84XRtMBdqv/opening-a-wise-account-for-your-brazilian-business" target="_blank" rel="noopener noreferrer">Wise: conta para empresa brasileira</a></li>
+      <li><a href="https://wise.com/br/pricing/business/receive" target="_blank" rel="noopener noreferrer">Wise: tarifas de recebimento</a></li>
+      <li><a href="https://wise.com/br/pricing/business" target="_blank" rel="noopener noreferrer">Wise: preços para empresas</a></li>
+      <li><a href="https://wise.com/help/articles/2965780/getting-verified-in-brazil" target="_blank" rel="noopener noreferrer">Wise: verificação no Brasil</a></li>
+      <li><a href="https://wise.com/br/business/" target="_blank" rel="noopener noreferrer">Wise: conta empresarial (IOF 0,38%)</a></li>
+      <li><a href="https://www.husky.io/quanto-custa" target="_blank" rel="noopener noreferrer">Husky: quanto custa</a></li>
+      <li><a href="https://www.nomadglobal.com/conteudos/abrir-conta-husky-by-nomad" target="_blank" rel="noopener noreferrer">Nomad: como abrir a Husky</a></li>
+      <li><a href="https://www.nomadglobal.com/tarifas-nomad" target="_blank" rel="noopener noreferrer">Nomad: tarifas da conta PF</a></li>
+      <li><a href="https://www.arqfinance.com/help/articles/arq-business-costs-and-fees" target="_blank" rel="noopener noreferrer">ARQ Business: custos</a></li>
+      <li><a href="https://www.arqfinance.com/pt-AR/help/articles/from-which-countries-can-i-use-arq-business" target="_blank" rel="noopener noreferrer">ARQ Business: países e redes</a></li>
+      <li><a href="https://www.remessaonline.com.br/blog/recebimento-do-exterior-para-pessoa-juridica-como-funciona/" target="_blank" rel="noopener noreferrer">Remessa Online: recebimento PJ</a></li>
+      <li><a href="https://blog.nubank.com.br/nubank-pj-transferencias-internacionais/" target="_blank" rel="noopener noreferrer">Nubank PJ: transferências internacionais</a></li>
+      <li><a href="https://inter.co/empresas/global-account-business/" target="_blank" rel="noopener noreferrer">Inter Global Account Business</a></li>
+      <li><a href="https://wise.com/br/blog/c6bank-conta-global-pj" target="_blank" rel="noopener noreferrer">C6 Conta Global PJ (análise da Wise)</a></li>
+      <li><a href="https://www.payoneer.com/pt/about/pricing/" target="_blank" rel="noopener noreferrer">Payoneer: tarifas</a></li>
+      <li><a href="https://stripe.com/br/pricing" target="_blank" rel="noopener noreferrer">Stripe Brasil: preços</a></li>
+      <li><a href="https://www.paypalobjects.com/marketing/ua/pdf/BR/en/merchant-fees-070124.pdf" target="_blank" rel="noopener noreferrer">PayPal Brasil: tarifas (01/07/2024)</a></li>
+      <li><a href="https://support.mercury.com/hc/en-us/articles/28770467511060-Eligibility" target="_blank" rel="noopener noreferrer">Mercury: elegibilidade</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/decreto/d6306.htm" target="_blank" rel="noopener noreferrer">Decreto 6.306/2007 (IOF)</a></li>
+      <li><a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12499.htm" target="_blank" rel="noopener noreferrer">Decreto 12.499/2025</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm" target="_blank" rel="noopener noreferrer">LC 116/2003 (ISS)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm" target="_blank" rel="noopener noreferrer">Lei 10.637/2002 (PIS)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm" target="_blank" rel="noopener noreferrer">Lei 10.833/2003 (Cofins)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/mpv/2158-35.htm" target="_blank" rel="noopener noreferrer">MP 2.158-35/2001</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11371.htm" target="_blank" rel="noopener noreferrer">Lei 11.371/2006 (recursos no exterior)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm" target="_blank" rel="noopener noreferrer">LC 123/2006 (Simples Nacional)</a></li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener noreferrer">LC 214/2025 (IBS e CBS)</a></li>
+      <li><a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&amp;p2=521" target="_blank" rel="noopener noreferrer">Resolução BCB 521/2025</a></li>
+      <li><a href="https://www.bcb.gov.br/api/conteudo/app/normativos/exibenormativo?p1=Resolu%C3%A7%C3%A3o%20BCB&amp;p2=561" target="_blank" rel="noopener noreferrer">Resolução BCB 561/2026 (eFX)</a></li>
+      <li><a href="https://www.irs.gov/publications/p515" target="_blank" rel="noopener noreferrer">IRS: Publication 515</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="brand-footer">
+  <div class="wrap">
+    <img src="../assets/albatroz-symbol--offwhite.svg" alt="Albatroz Studio">
+    <p>Albatroz Studio. Estudo interno de tesouraria para recebimento de clientes no exterior.</p>
+    <p class="fine">Revisado em 01/12/2026. Não substitui o contador. Tarifas mudam com frequência: confira o valor líquido e a natureza do câmbio na primeira operação real.</p>
+  </div>
+</footer>
+</body>
+</html>
